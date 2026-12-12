@@ -5,6 +5,11 @@ import sys
 
 pygame.init()
 pygame.mixer.init()
+pygame.joystick.init()
+
+if pygame.joystick.get_count() >= 1:
+  joystick = pygame.joystick.Joystick(0)
+  joystick.init()
 
 speed = 50
 velocity = 200
@@ -78,6 +83,9 @@ menu1 = pygame.image.load('assets/menu1.png').convert_alpha()
 menu2 = pygame.image.load('assets/menu2.png').convert_alpha()
 menu1 = pygame.transform.smoothscale(menu1, (300, 300))
 menu2 = pygame.transform.smoothscale(menu2, (300, 300))
+
+pause_button = pygame.image.load('assets/pause_button.png').convert_alpha()
+pause_button = pygame.transform.smoothscale(pause_button, (50, 40))
 
 font1 = pygame.font.Font(None, 20)
 
@@ -410,7 +418,7 @@ def render_obs(obsticles, dt, speed, player_mask, x, y, game_over):
       game_over = True
     
     #delete
-    if obsticle['x'] <= -180:
+    if obsticle['x'] <= -200:
       to_delete.append(id)
       continue
       
@@ -490,6 +498,46 @@ async def main():
           select1 = True
           select2 = False
 
+      if event.type == pygame.MOUSEBUTTONDOWN:
+        touch_x, touch_y = event.pos
+        
+        if (touch_x >= 15 and touch_x <= 55) and (touch_y >= 15 and touch_y <= 45) and start == True:
+          start = False
+        elif start == False and game_over == False and (touch_x >= 345 and touch_x <= 457) and (touch_y >= 273 and touch_y <= 307):
+          selecting_sound.play()
+          select1 = True
+          select2 = False
+          select = True
+        elif start == False and game_over == False and (touch_x >= 345 and touch_x <= 457) and (touch_y >= 313 and touch_y <= 349):
+          selecting_sound.play()
+          select1 = False
+          select2 = True
+          select = True
+        elif game_over == True:
+          again_on = True
+        elif start == True:
+          if jump < 2 and start == True:
+            jump += 1
+            jump_music.play()
+ 
+      if event.type == pygame.JOYBUTTONDOWN or event.type == pygame.JOYHATMOTION or event.type == pygame.JOYAXISMOTION:
+        if jump < 2:
+          jump += 1
+          jump_music.play()
+
+    mouse_x, mouse_y = pygame.mouse.get_pos()
+    if start == False and game_over == False and (mouse_x >= 345 and mouse_x <= 457) and (mouse_y >= 273 and mouse_y <= 307):
+      if select2 == True:
+        selecting_sound.play()
+      select1 = True
+      select2 = False
+    elif start == False and game_over == False and (mouse_x >= 345 and mouse_x <= 457) and (mouse_y >= 313 and mouse_y <= 349):
+      if select1 == True:
+        selecting_sound.play()
+      select1 = False
+      select2 = True
+          
+
     backround_x = render_backround(image, speed, dt, backround_x)
     screen.blit(light_overlay, (0, 0), special_flags=pygame.BLEND_RGB_ADD)
 
@@ -519,6 +567,7 @@ async def main():
       text1 = font1.render(str(round(score, 1)), False, (250, 250, 250))
       difficulty_timer += dt
       screen.blit(text1, (390, 20))
+      screen.blit(pause_button, (15, 15))
       y, jump, jumptime, player_mask = render_flappy(dt, x, y, gravity, jump, jumptime)
       
       if difficulty_timer < 20:
