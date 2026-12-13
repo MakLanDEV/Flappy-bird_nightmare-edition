@@ -3,10 +3,8 @@ import random
 import asyncio
 import sys
 
+pygame.mixer.pre_init(44100, -16, 2, 4096)
 pygame.init()
-pygame.mixer.init()
-pygame.joystick.init()
-
 if pygame.joystick.get_count() >= 1:
   joystick = pygame.joystick.Joystick(0)
   joystick.init()
@@ -26,6 +24,7 @@ difficulty = 'easy'
 difficulty_timer = 0
 game_over = False
 score = 0
+high_score = 0
 
 jump = False
 jumptime = 0
@@ -38,16 +37,20 @@ again_on = False
 again_timer = 0
 select1 = True
 select2 = False
+select3 = False
+select4 = True
 select = False
 game_over_sound_played = False
 
 
 font = pygame.font.Font(None, 50)
+font3 = pygame.font.Font(None, 15)
+font4 = pygame.font.Font(None, 80)
 text = font.render('Press enter to start', False, (250, 250, 250))
 
-text2 = font.render('Game Over', False, (250, 0, 0))
+text2 = font4.render('Game Over', False, (250, 0, 0))
 
-font2 = pygame.font.Font(None, 20)
+font2 = pygame.font.Font(None, 25)
 text3 = font2.render('Press enter to start', False, (250, 250, 250))
 
 screen = pygame.display.set_mode((800, 400))
@@ -55,13 +58,13 @@ pygame.display.set_caption('Cursed Flappy bird')
 clock = pygame.time.Clock()
 
 #music
-pygame.mixer.music.load('assets/music/backround_music.wav')
+pygame.mixer.music.load('assets/music/backround_music.ogg')
 pygame.mixer.music.set_volume(0.3)
 
-game_over_music = pygame.mixer.Sound('assets/music/game_over_sound.wav')
-jump_music = pygame.mixer.Sound('assets/music/jump.wav')
-selecting_sound = pygame.mixer.Sound('assets/music/selecting.wav')
-select_sound = pygame.mixer.Sound('assets/music/selected.wav')
+game_over_music = pygame.mixer.Sound('assets/music/game_over_sound.ogg')
+jump_music = pygame.mixer.Sound('assets/music/jump.ogg')
+selecting_sound = pygame.mixer.Sound('assets/music/selecting.ogg')
+select_sound = pygame.mixer.Sound('assets/music/selected.ogg')
 
 def play_music(file):
     pygame.mixer.music.stop()
@@ -75,19 +78,38 @@ light_overlay = pygame.Surface((800, 400))
 light_overlay.fill((35, 35, 35))
 
 
-#menu
+#UI files
+
+#heading
 heading = pygame.image.load('assets/heading.png').convert_alpha()
 heading = pygame.transform.smoothscale(heading, (400, 220))
 
+#menu
 menu1 = pygame.image.load('assets/menu1.png').convert_alpha()
 menu2 = pygame.image.load('assets/menu2.png').convert_alpha()
 menu1 = pygame.transform.smoothscale(menu1, (300, 300))
 menu2 = pygame.transform.smoothscale(menu2, (300, 300))
 
+#pause button
 pause_button = pygame.image.load('assets/pause_button.png').convert_alpha()
 pause_button = pygame.transform.smoothscale(pause_button, (50, 40))
-
 font1 = pygame.font.Font(None, 20)
+
+#gameover
+
+game_over_image = pygame.image.load('assets/game_over.png')
+game_over_image = pygame.transform.smoothscale(game_over_image, (400, 360))
+
+#buttons files
+to_menu_button = pygame.image.load('assets/to_menu_button.png').convert_alpha()
+to_menu_button = pygame.transform.smoothscale(to_menu_button, (200, 200))
+to_menu_button_selected = pygame.image.load('assets/to_menu_button_selected.png').convert_alpha()
+to_menu_button_selected = pygame.transform.smoothscale(to_menu_button_selected, (200, 200))
+
+retry_button = pygame.image.load('assets/retry_button.png').convert_alpha()
+retry_button = pygame.transform.smoothscale(retry_button, (200, 200))
+retry_button_selected = pygame.image.load('assets/retry_button_selected.png').convert_alpha()
+retry_button_selected = pygame.transform.smoothscale(retry_button_selected, (200, 200))
 
 #bird files
 #image
@@ -465,26 +487,27 @@ def again():
 async def main():
   global velocity, start, speed, backround_x, x, y, jump, jumptime, obsticles, obs_start, timer_e, game_over, again_timer
   global number, difficulty, difficulty_timer, timer_m, interval_m, interval_e, score, timer_h, interval_h, again_on
-  global select1, select2, select, game_over_sound_played
+  global select1, select2, select3, select4, select, game_over_sound_played, high_score
   
   running = True
-  play_music('assets/music/menu_music.wav')
+  play_music('assets/music/menu_music.ogg')
 
   while running:
 
     dt = clock.tick(60) / 1000
 
     for event in pygame.event.get():
-      if event.type == pygame.QUIT:
+      if event.type == pygame.QUIT and start == True:
         running = False
       if event.type == pygame.KEYDOWN:
         if event.key == pygame.K_ESCAPE:
           start = False
-          play_music('assets/music/menu_music.wav')
+          play_music('assets/music/menu_music.ogg')
         if event.key == pygame.K_RETURN:
-          select = True
+          if start == False and game_over == False:
+            select = True
           if game_over == True:
-            again_on = True
+            select = True
         if event.key == pygame.K_SPACE and start == True:
           if jump < 2:
             jump += 1
@@ -497,9 +520,18 @@ async def main():
           selecting_sound.play()
           select1 = True
           select2 = False
+        if event.key == pygame.K_RIGHT and select4 == False and game_over == True:
+          selecting_sound.play()
+          select4 = True
+          select3 = False
+        if event.key == pygame.K_LEFT and select3 == False and game_over == True:
+          selecting_sound.play()
+          select3 = True
+          select4 = False  
 
       if event.type == pygame.MOUSEBUTTONDOWN:
         touch_x, touch_y = event.pos
+        print(touch_x, touch_y)
         
         if (touch_x >= 15 and touch_x <= 55) and (touch_y >= 15 and touch_y <= 45) and start == True:
           start = False
@@ -513,8 +545,16 @@ async def main():
           select1 = False
           select2 = True
           select = True
-        elif game_over == True:
-          again_on = True
+          
+        elif game_over == True and (touch_x >= 245 and touch_x <= 372) and (touch_y >= 322 and touch_y <= 373):
+          select4 = False
+          select3 = True
+          select = True
+        elif game_over == True and (touch_x >= 438 and touch_x <= 564) and (touch_y >= 322 and touch_y <= 373):
+          select4 = True
+          select3 = False
+          select = True
+          
         elif start == True:
           if jump < 2 and start == True:
             jump += 1
@@ -536,6 +576,17 @@ async def main():
         selecting_sound.play()
       select1 = False
       select2 = True
+
+    elif game_over == True and (mouse_x >= 245 and mouse_x <= 372) and (mouse_y >= 322 and mouse_y <= 373):
+      if select4 == True:
+        selecting_sound.play()
+      select4 = False
+      select3 = True
+    elif game_over == True and (mouse_x >= 438 and mouse_x <= 564) and (mouse_y >= 322 and mouse_y <= 373):
+      if select3 == True:
+        selecting_sound.play()
+      select4 = True
+      select3 = False 
           
 
     backround_x = render_backround(image, speed, dt, backround_x)
@@ -551,7 +602,7 @@ async def main():
           select_sound.play()
           start = True
           select = False
-          play_music('assets/music/backround_music.wav')
+          play_music('assets/music/backround_music.ogg')
           
       if select2 == True:
         screen.blit(menu2, (250, 150))
@@ -566,7 +617,7 @@ async def main():
       score += 2 * dt
       text1 = font1.render(str(round(score, 1)), False, (250, 250, 250))
       difficulty_timer += dt
-      screen.blit(text1, (390, 20))
+      screen.blit(text1, (395, 20))
       screen.blit(pause_button, (15, 15))
       y, jump, jumptime, player_mask = render_flappy(dt, x, y, gravity, jump, jumptime)
       
@@ -587,13 +638,37 @@ async def main():
         
       start = False
       again_timer += dt
-      screen.blit(text2, (300, 175))
+      screen.blit(game_over_image, (196, 5))
+      if score > high_score:
+        high_score = score
       if again_timer > 2:
         text4 = font2.render(f'Your score: {round(score)}', False, (250, 250, 250))
-        screen.blit(text4, (350, 150))
+        text5 = font3.render(f'Highest score: {round(high_score)}', False, (250, 250, 250))
+        screen.blit(text4, (346, 35))
+        screen.blit(text5, (360, 25))
       if again_timer > 3:
-        if (pygame.time.get_ticks() // 500) % 2 == 0:
-          screen.blit(text3, (330, 210))
+        if select4 == True:
+          screen.blit(to_menu_button, (208, 250))
+          screen.blit(retry_button_selected, (403, 250))
+            
+        elif select3 == True:  
+          screen.blit(retry_button, (403, 250))
+          screen.blit(to_menu_button_selected, (208, 250))
+
+        if select == True:
+          if select3 == True:
+            select_sound.play()
+            start = False
+            game_over = False
+            select = False
+            obs_start, timer_e, timer_m, timer_h, difficulty_timer, score, x, y, jump, jumptime, number, obsticles, interval_m, interval_e, interval_h = again()
+            play_music('assets/music/menu_music.ogg')
+
+          elif select4 == True:
+            select_sound.play()
+            again_on = True
+            select = False
+        
         if again_on == True:
           obs_start, timer_e, timer_m, timer_h, difficulty_timer, score, x, y, jump, jumptime, number, obsticles, interval_m, interval_e, interval_h = again()
           game_over = False
@@ -601,12 +676,18 @@ async def main():
           start = True
           again_timer = 0
           game_over_sound_played = False
-          play_music('assets/music/backround_music.wav')
+          play_music('assets/music/backround_music.ogg')
 
-    if y > 320 or y < -20:
+    if start == True and (y > 320 or y < -20):
       game_over = True
 
+    
+    fps_text = font3.render(f"FPS: {clock.get_fps():.1f}", True, (255, 255, 255))
+    screen.blit(fps_text, (740, 10))
+
+    await asyncio.sleep(0)
     pygame.display.update()
+    
 
 asyncio.run(main())
   
