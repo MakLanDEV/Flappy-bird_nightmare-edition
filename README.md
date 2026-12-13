@@ -71,6 +71,8 @@ I developed the project on an Android tablet using Termux and Acode, which made 
 
 **Make sure Python and Pygame are installed before running the game.**
 
+Or you can just play web version at [Cursed_Flappy-bird](https://maklandev.github.io/Flappy-bird_nightmare-edition/)
+
 ## AI Disclosure
 
 AI was not used during the development of this project.
