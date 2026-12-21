@@ -2,23 +2,21 @@
   <img src="images/heading.png" alt="Cursed Flappy Bird" width="600" align="center">
 </p>
 
-Cursed Flappy Bird is a small arcade game inspired by the original Flappy Bird, but with a darker atmosphere and a few twists of its own.
+Cursed Flappy Bird is a game inspired by the original Flappy Bird, but it's scrarier and a little harder :)
 
-Instead of just avoiding pipes, you have to survive in a forest full of strange creatures. The longer you survive, the harder things get. Different enemies appear as you progress, and some of them have their own ways of attacking you.
+Instead of just avoiding some stupid pipes, you have to survive in a forest full of terror and creatures. The longer you survive, the harder things get. Different enemies appear as you progress, and all enemies have their own ways of attacking you.
 
-I wanted to make something simple to play, but still challenging enough to keep you trying again after every game over.
+This is my second 2D game so please don't critisice. Good luck, you will need it.
 
 ## Gameplay
 
-The game has three difficulty stages that gradually introduce new enemies.
+The game has three difficulty stages, each adds more enemies.
 
 - **Easy:** Watch out for trees and spiders.
-- **Medium:** Bats and birds join the game, making it harder to avoid obstacles.
-- **Hard:** Ghosts and other dangerous creatures appear. Some enemies can even target your position before attacking.
+- **Medium:** Bats and birds join the game.
+- **Hard:** Ghosts and other dangerous creatures appear.
 
-Your score increases as you survive. One mistake, however, can end your run.
-
-The game also includes animated characters, background music, sound effects and a menu where you can choose your difficulty.
+The game also includes animated characters (The sekeleton animation looks terible btw), background music, sound effects and a menu.
 
 <p align="center">
   <img src="images/preview.gif" alt="Cursed Flappy Bird gameplay" width="600">
@@ -70,8 +68,6 @@ I developed the project on an Android tablet using Termux and Acode, which made 
    ```
 
 **Make sure Python and Pygame are installed before running the game.**
-
-Or you can just play web version at [Cursed_Flappy-bird](https://maklandev.github.io/Flappy-bird_nightmare-edition/)
 
 ## AI Disclosure
 
