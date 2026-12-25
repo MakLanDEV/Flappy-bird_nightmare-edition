@@ -2,11 +2,11 @@
   <img src="images/heading.png" alt="Cursed Flappy Bird" width="600" align="center">
 </p>
 
-Cursed Flappy Bird is a game inspired by the original Flappy Bird, but it's scarier and a little harder :)
+Cursed Flappy Bird is a game inspired by the original Flappy Bird, but it's scrarier and a little harder :)
 
 Instead of just avoiding some stupid pipes, you have to survive in a forest full of terror and creatures. The longer you survive, the harder things get. Different enemies appear as you progress, and all enemies have their own ways of attacking you.
 
-This is my second 2D game so please don't critisize. Good luck, you will need it.
+This is my second 2D game so please don't critisice. Good luck, you will need it.
 
 ## Gameplay
 
@@ -16,7 +16,7 @@ The game has three difficulty stages, each adds more enemies.
 - **Medium:** Bats and birds join the game.
 - **Hard:** Ghosts and other dangerous creatures appear.
 
-The game also includes animated characters (The skeleton animation looks terrible btw), background music, sound effects and a menu.
+The game also includes animated characters (The sekeleton animation looks terible btw), background music, sound effects and a menu.
 
 <p align="center">
   <img src="images/preview.gif" alt="Cursed Flappy Bird gameplay" width="600">
@@ -71,4 +71,4 @@ I developed the project on an Android tablet using Termux and Acode, which made 
 
 ## AI Disclosure
 
-AI was not used during the development of this project.
+AI was not used for the game's code. Some game assets were inspired by AI-generated images, and AI assisted with pixel art..

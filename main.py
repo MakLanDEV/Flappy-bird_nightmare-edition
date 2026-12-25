@@ -72,8 +72,8 @@ def play_music(file):
     pygame.mixer.music.play(-1)
 
 #backround
-image = pygame.image.load('assets/backround.png').convert_alpha()
-image = pygame.transform.smoothscale(image, (800, 400))
+image = pygame.image.load('assets/background.jpg').convert_alpha()
+image = pygame.transform.scale(image, (800, 400))
 light_overlay = pygame.Surface((800, 400))
 light_overlay.fill((35, 35, 35))
 
@@ -82,43 +82,43 @@ light_overlay.fill((35, 35, 35))
 
 #heading
 heading = pygame.image.load('assets/heading.png').convert_alpha()
-heading = pygame.transform.smoothscale(heading, (400, 220))
+heading = pygame.transform.scale(heading, (400, 220))
 
 #menu
 menu1 = pygame.image.load('assets/menu1.png').convert_alpha()
 menu2 = pygame.image.load('assets/menu2.png').convert_alpha()
-menu1 = pygame.transform.smoothscale(menu1, (300, 300))
-menu2 = pygame.transform.smoothscale(menu2, (300, 300))
+menu1 = pygame.transform.scale(menu1, (300, 300))
+menu2 = pygame.transform.scale(menu2, (300, 300))
 
 #pause button
 pause_button = pygame.image.load('assets/pause_button.png').convert_alpha()
-pause_button = pygame.transform.smoothscale(pause_button, (50, 40))
+pause_button = pygame.transform.scale(pause_button, (50, 40))
 font1 = pygame.font.Font(None, 20)
 
 #gameover
 
 game_over_image = pygame.image.load('assets/game_over.png')
-game_over_image = pygame.transform.smoothscale(game_over_image, (400, 360))
+game_over_image = pygame.transform.scale(game_over_image, (400, 360))
 
 #buttons files
 to_menu_button = pygame.image.load('assets/to_menu_button.png').convert_alpha()
-to_menu_button = pygame.transform.smoothscale(to_menu_button, (200, 200))
+to_menu_button = pygame.transform.scale(to_menu_button, (200, 200))
 to_menu_button_selected = pygame.image.load('assets/to_menu_button_selected.png').convert_alpha()
-to_menu_button_selected = pygame.transform.smoothscale(to_menu_button_selected, (200, 200))
+to_menu_button_selected = pygame.transform.scale(to_menu_button_selected, (200, 200))
 
 retry_button = pygame.image.load('assets/retry_button.png').convert_alpha()
-retry_button = pygame.transform.smoothscale(retry_button, (200, 200))
+retry_button = pygame.transform.scale(retry_button, (200, 200))
 retry_button_selected = pygame.image.load('assets/retry_button_selected.png').convert_alpha()
-retry_button_selected = pygame.transform.smoothscale(retry_button_selected, (200, 200))
+retry_button_selected = pygame.transform.scale(retry_button_selected, (200, 200))
 
 #bird files
 #image
 bird = pygame.image.load('assets/bird.png').convert_alpha()
 bird_up = pygame.image.load('assets/bird_up.png').convert_alpha()
 bird_down = pygame.image.load('assets/bird_down.png').convert_alpha()
-bird_down = pygame.transform.smoothscale(bird_down, (50, 50))
-bird_up = pygame.transform.smoothscale(bird_up, (50, 50))
-bird = pygame.transform.smoothscale(bird, (50, 50))
+bird_down = pygame.transform.scale(bird_down, (50, 50))
+bird_up = pygame.transform.scale(bird_up, (50, 50))
+bird = pygame.transform.scale(bird, (50, 50))
 
 #mask
 bird_mask = pygame.mask.from_surface(bird)
@@ -131,11 +131,11 @@ bird_down_mask = pygame.mask.from_surface(bird_down)
 
 #tree
 obs_tree = pygame.image.load('assets/obs_tree.png').convert_alpha()
-obs_tree = pygame.transform.smoothscale(obs_tree, (250, 250))
+obs_tree = pygame.transform.scale(obs_tree, (250, 250))
 
 #spider
 obs_spider = pygame.image.load('assets/obs_spider.png').convert_alpha()
-obs_spider = pygame.transform.smoothscale(obs_spider, (160, 180))
+obs_spider = pygame.transform.scale(obs_spider, (160, 180))
 
 #MEDIUM
 
@@ -143,37 +143,37 @@ obs_spider = pygame.transform.smoothscale(obs_spider, (160, 180))
 obs_bat1 = pygame.image.load('assets/obs_bat1.png').convert_alpha()
 obs_bat2 = pygame.image.load('assets/obs_bat2.png').convert_alpha()
 obs_bat3 = pygame.image.load('assets/obs_bat3.png').convert_alpha()
-obs_bat1 = pygame.transform.smoothscale(obs_bat1, (50, 50))
-obs_bat2 = pygame.transform.smoothscale(obs_bat2, (50, 50))
-obs_bat3 = pygame.transform.smoothscale(obs_bat3, (50, 50))
+obs_bat1 = pygame.transform.scale(obs_bat1, (50, 50))
+obs_bat2 = pygame.transform.scale(obs_bat2, (50, 50))
+obs_bat3 = pygame.transform.scale(obs_bat3, (50, 50))
 
 #bird
 obs_bird1 = pygame.image.load('assets/obs_bird1.png').convert_alpha()
 obs_bird2 = pygame.image.load('assets/obs_bird2.png').convert_alpha()
 obs_bird3 = pygame.image.load('assets/obs_bird3.png').convert_alpha()
-obs_bird1 = pygame.transform.smoothscale(obs_bird1, (50, 50))
-obs_bird2 = pygame.transform.smoothscale(obs_bird2, (50, 50))
-obs_bird3 = pygame.transform.smoothscale(obs_bird3, (50, 50))
+obs_bird1 = pygame.transform.scale(obs_bird1, (50, 50))
+obs_bird2 = pygame.transform.scale(obs_bird2, (50, 50))
+obs_bird3 = pygame.transform.scale(obs_bird3, (50, 50))
 
 #HARD
 
 #ghost
 obs_ghost = pygame.image.load('assets/obs_ghost.png').convert_alpha()
-obs_ghost = pygame.transform.smoothscale(obs_ghost, (80, 80))
+obs_ghost = pygame.transform.scale(obs_ghost, (80, 80))
 target_1 = pygame.image.load('assets/target.png').convert_alpha()
-target_1 = pygame.transform.smoothscale(target_1, (30, 30))
+target_1 = pygame.transform.scale(target_1, (30, 30))
 
 #skull
 obs_skull = pygame.image.load('assets/obs_skull.png').convert_alpha()
-obs_skull = pygame.transform.smoothscale(obs_skull, (50, 50))
+obs_skull = pygame.transform.scale(obs_skull, (50, 50))
 
 #skeleton
 obs_skeleton1 = pygame.image.load('assets/obs_skeleton1.png').convert_alpha()
 obs_skeleton2 = pygame.image.load('assets/obs_skeleton2.png').convert_alpha()
 obs_skeleton3 = pygame.image.load('assets/obs_skeleton3.png').convert_alpha()
-obs_skeleton1 = pygame.transform.smoothscale(obs_skeleton1, (150, 150))
-obs_skeleton2 = pygame.transform.smoothscale(obs_skeleton2, (150, 150))
-obs_skeleton3 = pygame.transform.smoothscale(obs_skeleton3, (150, 150))
+obs_skeleton1 = pygame.transform.scale(obs_skeleton1, (150, 150))
+obs_skeleton2 = pygame.transform.scale(obs_skeleton2, (150, 150))
+obs_skeleton3 = pygame.transform.scale(obs_skeleton3, (150, 150))
 
 
 
@@ -236,7 +236,7 @@ def render_flappy(dt, x, y, gravity, jump, jumptime):
       jump -= 1
       jumptime = 0
   
-  screen.blit(state, (x, y))
+  screen.blit(state, (round(x), round(y)))
 
   return y, jump, jumptime, player_mask
 
@@ -329,8 +329,10 @@ def obsticles_hard(timer_h, number, obsticles, dt, interval_h, difficulty_timer)
     timer_h = 0
     if difficulty_timer < 100:
       interval_h = random.randint(2, 6)
-    else:
+    elif difficulty_timer < 150:
       interval_h = random.randint(2, 4)
+    else:
+      interval_h = random.randint(1, 2)
   return obsticles, number, timer_h, interval_h
     
 
@@ -495,7 +497,7 @@ async def main():
   while running:
 
     dt = clock.tick(60) / 1000
-
+    
     for event in pygame.event.get():
       if event.type == pygame.QUIT and start == True:
         running = False
@@ -531,7 +533,6 @@ async def main():
 
       if event.type == pygame.MOUSEBUTTONDOWN:
         touch_x, touch_y = event.pos
-        print(touch_x, touch_y)
         
         if (touch_x >= 15 and touch_x <= 55) and (touch_y >= 15 and touch_y <= 45) and start == True:
           start = False
@@ -679,7 +680,7 @@ async def main():
           play_music('assets/music/backround_music.ogg')
 
     if start == True and (y > 320 or y < -20):
-      game_over = True
+      game_over = True 
 
     
     fps_text = font3.render(f"FPS: {clock.get_fps():.1f}", True, (255, 255, 255))
